@@ -11,7 +11,7 @@ Use the 14 drivers from Forza Horizon 3's character select as animated avatars i
 
 ## Build and install
 
-Follow the [build guide](docs/build.md) to create the DLL and compatible loader from your own files. The loader is set up once. The mod itself is one file, `EncoreFH3Avatars.dll`, beside `Encore.exe` in `%LOCALAPPDATA%\Programs\Encore\versions\2.1.6`. Encore extracts the assets to its cache on first launch.
+Follow the [build guide](docs/build.md) to create the DLL and compatible loader from your own files. The loader is set up once. The mod itself is one file, `EncoreFH3Avatars.dll`, beside `Encore.exe` in `C:\Users\<yourname>\AppData\Local\Programs\Encore`. Encore extracts the assets to its cache on first launch.
 
 Open Encore normally, then go to **Settings → Profile → Avatar → Choose New Avatar**. The first 14 slots across pages 1–3 follow the FH3 character order. The remaining 86 slots in the standard picker still contain Encore choices. If Encore opens its initial setup picker, finish setup and reopen **Choose New Avatar** from the editor. Encore asks before replacing your saved avatar.
 
