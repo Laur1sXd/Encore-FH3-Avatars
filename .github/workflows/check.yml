@@ -1,0 +1,32 @@
+name: Source checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the event commit
+        run: |
+          case "${#GITHUB_SHA}" in
+            40) object_format=sha1 ;;
+            64) object_format=sha256 ;;
+            *) echo "Unsupported Git object format" >&2; exit 1 ;;
+          esac
+          git init --object-format="$object_format"
+          git fetch --no-tags --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+      - name: Validate Python syntax and command help
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -m compileall -q build.py install.py tools
+          python3 build.py --help
+          python3 install.py --help
+      - name: Check that the repository contains source files only
+        run: |
+          if git ls-files | grep -Ei '\.(dll|exe|lib|obj|bin|toc|zip|asset|swatchbin|modelbin|gr2)$'; then
+            exit 1
+          fi
