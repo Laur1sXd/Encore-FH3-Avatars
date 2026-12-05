@@ -9,10 +9,16 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          ref: ${{ github.ref }}
-          persist-credentials: false
+      - name: Fetch the event commit
+        run: |
+          case "${#GITHUB_SHA}" in
+            40) object_format=sha1 ;;
+            64) object_format=sha256 ;;
+            *) echo "Unsupported Git object format" >&2; exit 1 ;;
+          esac
+          git init --object-format="$object_format"
+          git fetch --no-tags --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
       - name: Validate Python syntax and command help
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
