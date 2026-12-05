@@ -1,0 +1,22 @@
+name: Source checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Python syntax and command help
+        run: |
+          python3 -m compileall -q build.py install.py tools
+          python3 build.py --help
+          python3 install.py --help
+      - name: Check that the repository contains source files only
+        run: |
+          if git ls-files | grep -Ei '\.(dll|exe|lib|obj|bin|toc|zip|asset|swatchbin|modelbin|gr2)$'; then
+            exit 1
+          fi
