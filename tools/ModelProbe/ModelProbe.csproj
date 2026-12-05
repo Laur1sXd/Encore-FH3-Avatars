@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>
+  <ItemGroup><ProjectReference Include="$(ForzaTechStudioDir)/ForzaTools.Bundles/ForzaTools.Bundles.csproj" /></ItemGroup>
+  <ItemGroup><Compile Include="$(ForzaTechStudioDir)/ForzaTechStudio/Services/ModelImporter.cs" Link="ModelImporter.cs" /></ItemGroup>
+ <ItemGroup>
+  <Compile Include="$(ForzaTechStudioDir)/ForzaTechStudio/Interop/XGImports.cs" Link="XGImports.cs" />
+  <Content Include="$(ForzaTechStudioDir)/ForzaTechStudio/Native/xg.dll" CopyToOutputDirectory="PreserveNewest" Link="xg.dll" />
+  <Compile Include="$(ForzaTechStudioDir)/ForzaTechStudio/Models/SwatchbinInfo.cs" Link="SwatchbinInfo.cs" />
+ </ItemGroup>
+</Project>
